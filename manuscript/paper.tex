@@ -1,0 +1,841 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\hypersetup{pdftitle={Generic Fibers of the Four-Moment Map for Gaussian Mixtures},pdfauthor={}}
+\ShortHeadings{Four Moments of Gaussian Mixtures}{}
+\firstpageno{1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\linspan}{\operatorname{span}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sos}{\operatorname{Sym}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+
+\begin{document}
+\title{Generic Fibers of the Four-Moment Map\\for Gaussian Mixtures}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+How many Gaussian mixtures have the same joint moments through total degree four?
+For $n+2$ components in $n\ge 7$ variables, a general complex observation has
+exactly two presentations up to permutation. We allow arbitrary symmetric
+covariances. More generally, we recover the weights and means, and describe
+the entire ambiguity in the conditional second moments by a single weighted
+orthogonal group action. Our range includes every
+$1\le k\le\lfloor(n+3)(n+4)/12\rfloor$ for $7\le n\le15$ and for $n\ge49$,
+and at least $1\le k\le n+10$ in between.
+The key step separates a sum of squares of quadrics from an unknown sum
+of fourth powers. A tangent-space test locates the quadrics. Comparing two
+curves with the same velocity then identifies their Gram tensor, even if a
+competing presentation is special. The proof uses exact finite-field rank
+certificates, with selected arguments checked in Lean.
+\end{abstract}
+\begin{keywords}
+Gaussian mixtures, moment varieties, generic identifiability, sums of squares, tensor decomposition
+\end{keywords}
+
+\section{What remains ambiguous?}\label{sec:intro}
+
+In the example of \citet[p.~4]{ganz}, there are 329 nonconstant joint
+moments through order four in seven variables. Nine Gaussian components
+have just 323 free parameters. Yet a reflection can change the covariances
+without changing a single observation. Could a different set of means
+also fit?
+
+We show that the reflection exhausts the ambiguity at a general observation
+in this example and at every corresponding dimension $n\ge7$. Adding more
+components can give infinitely many solutions. In the range below we determine
+their common weights and means, and give a transformation producing every
+solution from any one of them. Our statements concern exact population moments
+over $\CC$. Positivity and sampling error are separate issues.
+
+\subsection{Parameters and observations}
+
+Fix the number $k$ of components. Let $w_i\in\CC^\times$ with
+$\sum_i w_i=1$, $\mu_i\in\CC^n$, and $\Sigma_i$ any symmetric $n\times n$
+matrix over $\CC$. We count lists modulo simultaneous permutation and count
+distinct points without multiplicities. Write $S_j$ for the degree-$j$ forms
+in $x=(x_1,\ldots,x_n)$, with $N_j=\binom{n+j-1}{j}$. Put
+\[
+ \ell_i=\mu_i^\tr x,\qquad g_i=\ell_i^2+x^\tr\Sigma_i x.
+\]
+Thus $g_i$ is the conditional second moment in direction $x$. It can be
+chosen freely in $S_2$ once $\ell_i$ is fixed. All pairings are bilinear.
+
+The four Gaussian moment forms are
+\begin{equation}\label{eq:obs}
+\begin{aligned}
+ M_1&=\sum_i w_i\ell_i, & M_2&=\sum_i w_i g_i,\\
+ M_3&=\sum_i w_i(3\ell_i g_i-2\ell_i^3),&
+ M_4&=\sum_i w_i(3g_i^2-2\ell_i^4).
+\end{aligned}
+\end{equation}
+These formulas follow by expanding a Gaussian directional moment in the mean
+and variance. The coefficient of $x^\alpha$ in $M_j$ is the joint moment of
+multi-index $\alpha$ times $j!/\prod_h\alpha_h!$ for $|\alpha|=j$. Hence the
+forms encode exactly the stipulated observations.
+
+Let $W=\diag(w_i)$, let $L$ have rows $(1,\mu_i^\tr)$, and write $g$ and
+$\ell$ as columns of forms. For this list define
+\begin{equation}\label{eq:group}
+ {\cal O}_{W,L}=\{C\in\GL_k(\CC):C^\tr W C=W,\ CL=L\}.
+\end{equation}
+For $C$ in this group keep the means and weights, replace $g$ by $Cg$, and
+read off the new covariance forms $(Cg)_i-\ell_i^2$. Equation~\eqref{eq:obs}
+shows directly that the observations are invariant.
+
+\subsection{Results}
+
+A general observation means every point of some nonempty Zariski open
+subset of the image closure contained in the image. Write
+\[
+ A(n)=\left\lfloor\frac{(n+3)(n+4)}{12}\right\rfloor .
+\]
+The inequality $k\le A(n)$ is the dimension bound before allowing for any
+defect. It is equivalent to $k\binom{n+2}{2}\le\binom{n+4}{4}$.
+For $n\ge16$ write $n=10t+s$ with $4\le s\le13$ and define
+\[
+ a_s=\max\{s-2,2s-8\},\qquad
+ c_s=\begin{cases}2s-1& s\le7,\\2s-2& s\ge8.\end{cases}
+\]
+Our upper limit on the number of components is
+\begin{equation}\label{eq:range}
+ b(n)=
+ \begin{cases}
+ A(n)&7\le n\le15,\\
+ 9t^2+(3+c_s)t+a_s-1 &n\ge16 .
+ \end{cases}
+\end{equation}
+This covers every $k\le A(n)$ for $n\ge49$ and at least $k\le n+10$
+for $16\le n\le48$. The formula records the size of a block construction
+in Section~\ref{sec:rank}.
+
+\begin{theorem}\label{thm:fiber}
+For $n\ge7$ and $1\le k\le b(n)$, a general observation
+$(M_1,M_2,M_3,M_4)$ determines the unordered pairs $(w_i,\mu_i)$.
+After matching means, the full fiber consists of the lists with $g'=Cg$
+for $C\in{\cal O}_{W,L}$. Each such list comes from a unique $C$.
+The group is isomorphic to $O_d(\CC)$ for $d=\max(0,k-n-1)$, with $O_0$
+trivial. No shorter list gives this observation. When $n\ge16$ the same
+conclusions hold with only $(M_2,M_3,M_4)$ observed.
+\end{theorem}
+
+\begin{corollary}\label{cor:two}
+For a general observation at fixed $k$ in $n\ge7$ variables the presentation
+is unique up to permutation for $k\le n+1$.
+There are exactly two for $k=n+2$. For $n+3\le k\le b(n)$ the fiber has
+dimension $\binom{k-n-1}{2}$ and consists of one orbit under the full group,
+including elements of determinant $-1$.
+\end{corollary}
+
+Indeed $O_1(\CC)=\{1,-1\}$, and $\dim O_d(\CC)=\binom d2$.
+For $1\le n\le6$ and $k=n+2$ the generic fiber is positive-dimensional,
+since $k\binom{n+2}{2}>\binom{n+4}{4}$ before subtracting one on both
+sides for normalization. Thus seven is the exact threshold in the two-point
+statement. We make no assertion about uniqueness or the number of
+orbits above~\eqref{eq:range}. Some cases below or at $A(n)$ in dimensions
+16 through 48 remain open here.
+
+
+\subsection{Prior work and the missing information}\label{sec:prior}
+
+The dimension problem for fourth moments appears in
+\citet[Conjecture 21]{ars}. \citet[Section 4.1]{blom} exhibits skew
+relations for the homogeneous fourth moment and studies identification with
+sixth moments. The homoscedastic model of \citet{homosc} restricts the
+covariances. For unrestricted covariances \citet[Theorem 1]{graham}
+computes the dimension in the large range $n\ge944$, $k\le A(n)$ and proves
+defect one at $k=n+3$ for $n\ge8$. In particular the next secant required
+by the nondefectivity criterion of \citet[Theorem 1.5]{mm} is already
+defective when testing identification at $n+2$ in those dimensions.
+
+\citet[Theorem 1.1 and Section 3]{ganz} gives the reflection, the weighted
+orthogonal action and the finiteness threshold at $k=n+2$, including parity
+of the finite count. The same work proves uniqueness for a range below
+$n+1$. Its Proposition 3.3 obtains one orbit for $d=1$, and under an
+additional factorization condition for $d=2$, given the means, weights and
+the full projection of $g$ onto the span of the columns of $L$. Knowing
+$M_3$ yields a sum of products of linear and quadratic forms. Extracting
+the individual projected quadrics from that sum requires an argument.
+
+Our contribution is to recover the information needed to classify the
+whole fiber from the observations alone. A dimension computation cannot
+rule out several orbits of the same dimension. Our proof first identifies
+a Gram tensor \emph{in the presence of unknown fourth powers}. We then
+separate the powers and use ordinary symmetric tensor identifiability.
+We adapt Graham's construction to use internal quadrics as well
+as bilinear forms on pairs of blocks. Section~\ref{sec:rank} obtains
+the stronger range needed for an extra generator. Section~\ref{sec:small}
+works directly with the full observation in small dimensions.
+
+\section{Separating the two parts of a quartic}\label{sec:jet}
+
+Consider a quartic $H$ in a fixed set of variables with presentations
+\begin{equation}\label{eq:mixed}
+ H=3\sum_i w_i Q_i^2-2\sum_i w_i a_i^4,
+\end{equation}
+where the $Q_i$ are quadrics and the $a_i$ are linear forms.
+Let $Y$ be the reduced affine closure of the image of a specified family
+of such lists and $T=T_HY$ its Zariski tangent space, viewed as a vector
+space of quartics. All weights are nonzero. We require that in any list
+one may independently add arbitrary multiples of any $u$ in a fixed
+space $U$ of quadrics to the $Q_i$, leaving $w_i,a_i$ fixed.
+The space $U$ may be smaller than the ambient space $V$ of all quadrics.
+
+\begin{lemma}[Separation by a second-order comparison]\label{lem:jet}
+Suppose one presentation of $H$ has
+\begin{equation}\label{eq:test}
+ \{q\in V:qU\subseteq T\}\ \subseteq\ G=\linspan\{Q_1,\ldots,Q_k\},
+ \qquad u^2\notin T\quad\text{for some }u\in U .
+\end{equation}
+For every other $k$-term presentation in the family there is an invertible
+matrix $C$ with
+\[
+ Q'=CQ,\qquad C^\tr W'C=W .
+\]
+In particular $\sum_i w_i Q_i\otimes Q_i$ and $\sum_i w_i a_i^4$ are determined by $H$.
+\end{lemma}
+
+\begin{proof}
+Vary $Q'_j$ along $v\in U$. The velocity $6w'_j Q'_jv$ lies in $T$.
+This holds at every presentation, since the derivative of every equation of
+$Y$ vanishes on this velocity. Hence $Q'_j\in G$, so choose $C$ with $Q'=CQ$.
+The same argument for $Q$ gives equality in the first test of
+\eqref{eq:test}.
+
+Take a polynomial $F$ vanishing on $Y$ with $\dd F_H(u^2)\ne0$. Such a
+polynomial exists by the definition of $T$. For an arbitrary column
+$b\in\CC^k$ set $c=W^{-1}C^\tr W'b$. In the two presentations, respectively,
+make the perturbations
+\[
+ Q_i\longmapsto Q_i+s c_i u,\qquad
+ Q'_j\longmapsto Q'_j+s b_j u .
+\]
+Both quartic curves start at $H$ with velocity
+$D=6u\,c^\tr W Q=6u\,b^\tr W' Q'$. Their coefficients of $s^2$ are
+$3(c^\tr W c)u^2$ and $3(b^\tr W'b)u^2$. For any vector $E$ the coefficient
+of $s^2$ in $F(H+sD+s^2E)$ equals
+\[
+ \dd F_H(E)+\tfrac12\dd^2 F_H(D,D).
+\]
+Both compositions vanish identically. Subtraction cancels the common
+second derivative. Since $\dd F_H(u^2)\ne0$, it follows that
+$c^\tr W c=b^\tr W'b$ for all $b$. Polarizing and cancelling the invertible
+weights gives $CW^{-1}C^\tr=(W')^{-1}$. This forces $C$ invertible and
+$C^\tr W'C=W$. Thus the Gram tensors coincide. Multiplying their two factors
+and subtracting in~\eqref{eq:mixed} gives equality of the pure fourth-power sums.
+\end{proof}
+
+The comparison uses two ordinary curves through a single image point.
+It requires neither a moving choice of $C$ nor a regularity assumption on
+the other list. To see its information content, if the $Q_i$ are independent,
+the bilinear form on $G$ given by
+\[
+ (q,r)\longmapsto \frac{-6\,\dd^2F_H(qu,ru)}{\dd F_H(u^2)}
+\]
+has matrix $W^{-1}$ in that basis. This follows by taking the coefficient
+of $s^2$ for a single list and polarizing. Its inverse is the Gram tensor.
+
+For pure sums of squares, \citet[Theorems 3.8--3.9]{ott} use contact and
+Hessians of pulled-back hyperplanes. \citet[Sections 16--18]{ganzsos}
+uses multiplication into a tangent space to recover the span of summands,
+and discusses the second-order geometry of a symmetric rank chart.
+Second fundamental forms also occur in the identifiability tests of
+\citet{tv}. In the present setting, knowing the span alone leaves an
+unknown sum of fourth powers in the observed polynomial. An equation of
+the mixed image supplies the missing quadratic form on that span.
+
+\subsection{Two geometric facts used below}\label{sec:facts}
+
+The parameter spaces here are open subsets of affine spaces, with the
+normalized weight hyperplane used when appropriate. They are irreducible.
+For a polynomial map over $\CC$, at a general source point its differential
+surjects onto the tangent of the reduced image closure at the image point.
+Indeed one restricts to the smooth locus of the image closure and applies
+generic smoothness to the dominant map. We use this fact only to verify
+\eqref{eq:test} at one good list. A finite intersection of nonempty open
+conditions on the source remains nonempty.
+
+We also use the subgeneric Waring theorem of
+\citet[Theorem 1.1]{cov}. In $m=n$ or $m=n+1$ variables a general sum of
+$k$ weighted fourth powers here determines its terms up to permutation
+and rescaling. In fact $k\le\binom n2$ throughout~\eqref{eq:range} and
+\[
+ 24k\le 12n(n-1)<(n+1)(n+2)(n+3).
+\]
+Thus $k<\binom{m+3}{4}/m$, and the quartic exception in four variables
+cannot arise. The rank is exactly $k$. General squares $a_i^2$ are
+independent by polarization, so the middle catalecticant (the map taking
+second derivatives) has rank $k$. In coordinates it is a nonzero scalar
+times the matrix of square columns times $W$ times its transpose, using
+dual bases. Consequently a competing list of length $k$ cannot lose terms,
+even if zero linear forms were allowed.
+
+For arbitrary linear forms we may absorb fourth roots of the weights.
+For monic forms $a_i=z+\ell_i$ we work on the open chart where the
+$z$-coefficients of all terms are nonzero. Dividing each form by that
+coefficient transfers its fourth power to the weight. Dividing all
+weights by their nonzero sum merely scales the quartic. This explains why
+both applications, including normalized weights, meet the general locus
+of the Waring theorem.
+
+
+\section{Recovery from the top quartic}\label{sec:top}
+
+For $r$ quadrics $g_i$ and $r$ linear forms $\ell_i$ in $n$ variables,
+write $I=(g_1,\ldots,g_r)$ and $I_j$ for its degree-$j$ part. We use the
+following rank conditions of \citet[Section 3]{graham}. Denote their
+conjunction by $\mathcal P(n,r)$ when it holds for a general list.
+\begin{enumerate}
+\item[(P1)] The $g_i$ are independent.
+\item[(P2)] The $g_i x_j$ are independent.
+\item[(P3)] Every relation $\sum g_i q_i=0$ with $q_i\in S_2$ has
+$q=Ag$ for a skew-symmetric matrix $A$.
+\item[(P4)] The $\ell_i^3$ are independent modulo $I_3$.
+\item[(P5)] The $\ell_i^3 x_j$ are independent modulo $I_4$.
+\end{enumerate}
+These are simultaneous rank tests. In particular the combined degree-four
+map $(q,a)\mapsto\sum_i(g_iq_i+\ell_i^3a_i)$ for $a_i\in S_1$ has rank
+\begin{equation}\label{eq:rank}
+ D(n,r)=r(N_2+n)-\binom r2
+\end{equation}
+under (P1), (P3) and (P5). Given (P1), the skew relations alone bound its
+rank above by $D(n,r)$, so equality also implies (P3) and (P5). These
+observations give openness by minors. All the conditions persist on
+deleting matched entries. For (P3) extend a relation by zeros. Independence
+forces the corresponding rows and hence columns of the skew matrix to be
+zero.
+
+\begin{proposition}\label{prop:top}
+Suppose $n\ge7$, $k\le\binom n2$, and $\mathcal P(n,k+1)$ holds.
+For a general list, any legal list with the same $M_2,M_3,M_4$ belongs
+to its orbit up to permutation.
+\end{proposition}
+\begin{proof}
+Use $H=M_4$ alone in Lemma~\ref{lem:jet} with $V=U=S_2$.
+The normalized family allows independent variation of all $g_i,\ell_i$.
+At a general list we therefore have
+\[
+ T=I_4+\sum_{i=1}^k \ell_i^3 S_1,\qquad I=(g_1,\ldots,g_k).
+\]
+Indeed weight variations are already in the displayed space. Adjoin a
+quadric $u$ and a linear form so that the enlarged list satisfies (P1)--(P5).
+This is possible for a general original list by projection of a nonempty
+open subset of a product. Only the extra quadric is used below.
+
+If $qu\in T$, write $qu=\sum_i g_i p_i+\sum_i\ell_i^3 a_i$.
+Apply (P5) modulo the enlarged ideal to get $a_i=0$. By (P3) the
+coefficient $q$ of $u$ is read from the last row of a skew matrix acting
+on $(g,u)$. The diagonal entry vanishes, so $q\in G=\linspan\{g_i\}$.
+In particular $u^2\notin T$ by (P1). This proves~\eqref{eq:test} with just
+one multiplier for the inclusion. Lemma~\ref{lem:jet} yields
+$g'=Cg$, $C^\tr W'C=W$ and equal pure fourth-power sums.
+
+Apply Section~\ref{sec:facts} and relabel the competing list, permuting the
+rows of $C$ accordingly. Then $\ell'_i=s_i\ell_i$ and $w'_is_i^4=w_i$.
+Comparing $M_3$ modulo $I_3$ uses (P4) to give $w'_is_i^3=w_i$ for every
+$i$. Hence $s_i=1$ and $W'=W$. After cancelling the pure cubes, the
+remaining equation is
+\[
+ \ell^\tr W(C-\mathrm{Id})g=0 .
+\]
+By (P2), $C^\tr W\ell=W\ell$, or equivalently $C\ell=\ell$.
+The equality of $M_2$ gives $C^\tr W\one=W\one$ by (P1), hence
+$C\one=\one$. This is exactly $CL=L$.
+\end{proof}
+
+\section{A block construction with internal quadrics}\label{sec:rank}
+
+We prove $\mathcal P(n,b(n)+1)$ for $n\ge16$. The construction of
+\citet[Proposition 5]{graham} places eleven bilinear forms on each pair
+of eight-variable blocks. It gives the required ranks in a large range
+starting at $n=944$, with enough room for one extra entry. For generators confined to disjoint variable sets see also
+\citet[Lemma 9.8]{ganzsos}. We use larger blocks, include quadrics within
+each block and adapt one block to the remainder. The local tests now have to account for interactions between
+internal and bilinear generators. Grouping columns by their largest
+possible support makes the assembly triangular.
+
+\begin{lemma}\label{lem:block}
+Let $n=10t+s\ge16$ with $4\le s\le13$. Then $\mathcal P(n,r)$ holds for
+every $1\le r\le R_n=9t^2+(3+c_s)t+a_s$.
+\end{lemma}
+\begin{proof}
+Take $t$ ordinary blocks of ten variables and one last block of $s$
+variables. Make a list of pairs $(g_i,\ell_i)$ by the following rules.
+\begin{itemize}
+\item Inside each ordinary block take twelve general quadrics and twelve
+general linear forms. Inside the last block take $a_s$ such pairs.
+\item On each pair of ordinary blocks take eighteen general bilinear
+forms and eighteen general linear forms in their combined variables.
+For a pair involving the last block take $c_s$ such pairs of forms.
+\end{itemize}
+The list has $12t+18\binom t2+c_st+a_s=R_n$ entries. The supports of
+the prescribed coefficients are fixed and all coefficients on those
+supports are independent parameters. An internal generator has block
+set $E_i$ a singleton, and a bilinear generator has $E_i$ a pair.
+Every monomial allowed in $g_i$ meets exactly $E_i$. Every monomial
+allowed in $\ell_i$ lies in one block of $E_i$.
+
+For $d=3,4$ form the joint coefficient matrix with columns
+\begin{equation}\label{eq:joint}
+             g_i u \quad(\deg u=d-2),\qquad
+             \ell_i^3 v \quad(\deg v=d-3)
+\end{equation}
+for monomials $u,v$. Rows are degree-$d$ monomials. Write $S(u)$ for
+the set of blocks met by a monomial. Assign a column to the set
+$E_i\cup S(u)$ or $E_i\cup S(v)$, respectively. Assign a row to its
+exact block set. A product column is confined to the assigned rows.
+A cube column may also have entries in rows assigned to proper subsets.
+There is no contribution to a different set of equal size.
+
+For a fixed set $H$ take the submatrix of rows and columns assigned
+exactly to $H$. We call this its diagonal block. Let $m_H$ be its number
+of columns and put
+\[
+ z_H=\begin{cases}
+ 0 & d=3,\\
+ \#\{\{i,j\}:i<j,\ E_i\cup E_j=H\}&d=4 .
+ \end{cases}
+\]
+Only generators supported within $H$ enter the diagonal block. For
+$d=4$ each pair counted by $z_H$ gives the usual skew relation with
+entries $g_j,-g_i$ in positions $i,j$. It uses only product columns
+assigned to $H$ and is a relation in the full matrix as well.
+
+The exact tests in Table~\ref{tab:block} give a lower bound $m_H-z_H$
+on every diagonal rank. The table is exhaustive. A support uses at
+most $d$ blocks. If the last block is absent, the instance with $s=10$
+is the required test on ordinary blocks. Otherwise only the size $s$ and
+the number of blocks in the support matter. For example at $s=10$ on
+three blocks in degree four there are 17370 product columns and 540
+cube columns. The $1620$ skew relations come from pairs of incident
+edges and from an internal quadric paired with the opposite edge.
+The target is $17370+540-1620=16290$.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+&&&\multicolumn{3}{c}{Degree three}&\multicolumn{4}{c}{Degree four}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-10}
+$s$ & $a_s$ & $c_s$ & 1 & 2 & 3 & 1 & 2 & 3 & 4\\
+\midrule
+4 & 2 & 7 & 10 & 173 & 212 & 27 & 1548 & 5217 & 3882 \\
+5 & 3 & 9 & 18 & 234 & 270 & 57 & 2193 & 6855 & 4914 \\
+6 & 4 & 11 & 28 & 299 & 328 & 102 & 2937 & 8583 & 5946 \\
+7 & 6 & 13 & 48 & 378 & 386 & 195 & 3896 & 10483 & 6978 \\
+8 & 8 & 14 & 72 & 442 & 424 & 324 & 4827 & 12072 & 7764 \\
+9 & 10 & 16 & 100 & 528 & 482 & 495 & 6030 & 14136 & 8796 \\
+10 & 12 & 18 & 132 & 618 & 540 & 714 & 7371 & 16290 & 9828 \\
+11 & 14 & 20 & 168 & 712 & 598 & 987 & 8856 & 18534 & 10860 \\
+12 & 16 & 22 & 208 & 810 & 656 & 1320 & 10491 & 20868 & 11892 \\
+13 & 18 & 24 & 252 & 912 & 714 & 1719 & 12282 & 23292 & 12924 \\
+\bottomrule
+\end{tabular}
+\caption{Diagonal ranks $m_H-z_H$ by number of blocks in $H$.
+One block has size $s$, all others size ten. The checks use the prime
+5 in degree four on one or two blocks and 2 elsewhere.}\label{tab:block}
+\end{table}
+
+Each rank lower bound is witnessed by a nonzero minor after reduction
+at an integer sample. Thus some polynomial minor with integer coefficients
+is nonzero in characteristic zero. For each fixed $n$, the local parameters
+extend freely to the full list and all these open tests hold simultaneously
+by irreducibility. Different samples and primes are permissible.
+
+In degree three all diagonal blocks have full column rank. In any relation,
+projecting first onto the largest supports and then onto smaller ones
+forces every coefficient to vanish. This proves (P2) and (P4), and hence
+(P1) by multiplying any linear dependence among the $g_i$ by $x_1$.
+Now the skew relations in degree four are independent, since $Ag=0$
+implies $A=0$. They therefore span the kernel of each diagonal block.
+Given any quartic relation, project to each four-block support. The part
+of the relation assigned there is a combination of the indicated skew
+relations. Subtract those full relations. No cube coefficient has been
+changed, and the four-block columns have disappeared. Repeat on supports
+of size three, two and one. This proves (P3) and (P5). Openness in the
+unrestricted coefficients and deletion finish the proof.
+\end{proof}
+
+\paragraph{Numerical range.}
+We record the arithmetic behind~\eqref{eq:range}. For $t\ge1$ and
+$n\ge16$ the formula gives $n+11\le R_n\le\binom n2$. For the first
+inequality one can check $t=1$ with $s\ge6$ and $t=2$ for all $s$,
+after which the difference increases. The second follows from
+$c_s,a_s\le2s$ by expansion. To have $b(n)\ge A(n)$ it suffices that
+\[
+ 12 R_n-(n+3)(n+4)
+ =8t^2+(12c_s-20s-34)t+12a_s-(s+3)(s+4)>0.
+\]
+For $4\le s\le13$ this expression increases with $t$ from $t=5$ onward.
+At $t=5$ its minimum is 18. At $t=4$ and $9\le s\le13$ the minimum
+is 4. This proves the claim for $n\ge49$.
+
+\section{All four moments in a single quartic}\label{sec:small}
+
+The previous argument needs room for an extra quadric. In small dimensions
+we can instead use the information in the lower moments during the tangent
+test. We work in the larger space of forms in $z,x_1,\ldots,x_n$ and denote
+its degree-$j$ part by $U_j$.
+
+\subsection{An affine cone and its tangent}
+
+Following the homogeneous formulation used by \citet{graham}, put
+\[
+ a_i=z+\ell_i,\qquad Q_i=z^2+2z\ell_i+g_i,\qquad
+ F_i=3Q_i^2-2a_i^4 .
+\]
+For this construction let the weights vary freely in $\CC^\times$. This gives
+\begin{equation}\label{eq:lifted}
+ H=\sum_i w_i F_i
+   =z^4\sum_i w_i+4z^3M_1+6z^2M_2+4zM_3+M_4 .
+\end{equation}
+Let $Y_k$ denote the reduced image closure. In Lemma~\ref{lem:jet} we now have
+$U=S_2$ and $V=U_2$, so $Q_i$ can contain $z$ while the permitted
+perturbations use only $x$. Write $p=\binom{n+2}{2}$ and $N=\binom{n+4}{4}$
+for the dimensions of $U_2$ and $U_4$.
+
+At a general list $T=T_HY_k$ is the span of the columns
+\begin{equation}\label{eq:columns}
+ F_i,\qquad x_j(3a_i Q_i-2a_i^3),\qquad x_j x_h Q_i\quad(1\le j\le h\le n).
+\end{equation}
+Here the middle family runs over all $1\le j\le n$. Vary the means with
+covariances fixed to obtain the middle family up to factors $4w_i$.
+Vary the coefficients of the covariance forms to get the last family up
+to factors $6w_i$. In particular the span is independent of the nonzero
+weights.
+
+We first test $7\le n\le15$ at $k=A(n)$. The generic rank of
+\eqref{eq:columns} is at most
+\begin{equation}\label{eq:upper}
+ R=kp-\binom{k-n-1}{2}.
+\end{equation}
+Indeed the $Q_i$ are general quadrics with $z^2$ coefficient one, hence
+independent, and $L$ has full column rank. As in \citet[Section 2]{graham},
+for every skew matrix $D$ with $DL=0$ the entries of $DQ$ lie in $S_2$
+and $\sum_i Q_i(DQ)_i=0$. These relations among the last columns are
+independent as a space since $DQ=0$ forces $D=0$. The matrices are
+alternating forms on $\CC^k/\operatorname{im} L$, giving~\eqref{eq:upper}.
+In particular all minors of size $R+1$ vanish identically.
+
+
+\subsection{A contact calculation and its lift}\label{sec:chart}
+
+\begin{lemma}\label{lem:small}
+For $7\le n\le15$ and $k=A(n)$ a general presentation
+in~\eqref{eq:lifted} satisfies
+\[
+ \{q\in U_2:q S_2\subseteq T\}=\linspan\{Q_i\},\qquad x_1^4\notin T.
+\]
+\end{lemma}
+\begin{proof}
+Table~\ref{tab:contact} gives exact ranks at integer samples reduced
+modulo a prime. In each case $L$ and the list of $Q_i$ have full rank.
+The first rank test uses the transpose of~\eqref{eq:columns}, with
+columns indexed by degree-four monomials. It attains $R$, proving the
+generic rank by~\eqref{eq:upper}.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$& $k$& Prime & $R$ & $N$ & Normals used & Stack rank $p-k$ & $\lambda(x_1^4)$\\
+\midrule
+7&9&1009&324&330&4&27&766\\
+8&11&1009&494&495&1&34&155\\
+9&13&1009&712&715&3&42&742\\
+10&15&1009&984&1001&4&51&138\\
+11&17&1009&1316&1365&4&61&421\\
+12&20&503&1799&1820&4&71&275\\
+13&22&503&2282&2380&4&83&432\\
+14&25&503&2955&3060&4&95&131\\
+15&28&503&3742&3876&4&108&32\\
+\bottomrule
+\end{tabular}
+\caption{Tangent and contact tests on the unnormalized cone.
+The last column records one nonzero residue among the selected normals.}
+\label{tab:contact}
+\end{table}
+
+Choose the $R$ pivot rows and columns of that transpose. On the open
+set of their nonzero minor one may prescribe the $N-R$ free coordinates
+of a normal and solve the pivot equations. All other equations then hold
+by the upper bound. Setting the free coordinates to consecutive standard
+basis vectors gives normalized normals $\lambda$ with entries rational
+in the parameters. Their denominators can be taken to be the pivot
+determinant, which is a unit at the modular sample. Thus these normals
+reduce to the ones computed there. The rank upper bound is essential
+for this step. An accidental rank drop after reduction could otherwise
+introduce spurious normals.
+
+For each selected normal and each monomial $v=x_jx_h$ stack the row
+\[
+             (\lambda(vq))_{q\text{ a monomial of }U_2}.
+\]
+A quadric in the contact space belongs to the kernel of this matrix.
+Conversely, all $Q_i$ are in the contact space by the last family
+in~\eqref{eq:columns}. The stack has a minor of size $p-k$ nonzero
+modulo the same prime. Clearing the invertible denominators gives a
+nonzero polynomial minor numerator in characteristic zero. The kernel
+therefore has dimension at most $k$ generally, proving the equality.
+The nonzero residue in the last column lifts in the same chart and proves
+the transverse-square condition with $u=x_1^2$.
+\end{proof}
+
+\subsection{Two completions suffice}\label{sec:padding}
+
+\begin{lemma}\label{lem:padding}
+The conclusion of Lemma~\ref{lem:small} holds for every $1\le k<A(n)$
+in the same dimensions.
+\end{lemma}
+\begin{proof}
+Write $m=A(n)$. Take a general $k$-term list and two independent general
+completions by $m-k$ terms, with contributions $H_s,H_t$ to the quartic.
+Both full lists may be chosen to satisfy Lemma~\ref{lem:small}. The
+$2m-k$ quadrics across the two completed lists, counting the shared
+ones once, may be taken independent since $2m-k\le p$ and monic
+quadrics span $U_2$. These conditions hold on a nonempty open in the
+product by irreducibility and hence are available over a general first
+list.
+
+Translation by $H_s$ maps $Y_k$ into $Y_m$, by concatenation and closure.
+Differentiating the translation, or pulling back defining equations,
+gives $T_H Y_k\subseteq T_{H+H_s}Y_m$. The analogous inclusion holds for
+$t$. Hence any $q$ with $q S_2\subseteq T_HY_k$ lies in both completed
+spans. Their intersection is exactly the original span by independence.
+The reverse inclusion follows by perturbation. Already the first
+completion ensures $x_1^4\notin T_HY_k$.
+\end{proof}
+
+The use of a cone in these arguments avoids any constraint on the mass
+of an appended list. On the locus of nonzero total mass we can divide
+all weights by the mass. Scaling by a nonzero scalar preserves the cone
+and its tangent spaces as vector subspaces at corresponding points.
+Equivalently, this parameter locus is the product of the normalized
+source and $\CC^\times$. The two tests therefore hold for a general
+normalized list.
+
+\begin{proposition}\label{prop:small}
+For $7\le n\le15$ and $1\le k\le A(n)$ every normalized $k$-term presentation of
+the observations of a general list is in its orbit up to permutation.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:jet} on the cone, with the tests just proved.
+Equality of the four moments gives equality of $H$ by~\eqref{eq:lifted}.
+We obtain $Q'=CQ$, $C^\tr W'C=W$ and equality of the pure powers of
+$z+\ell_i$. Section~\ref{sec:facts} applies in $n+1$ variables. The
+$z$-coefficient one fixes every Waring scale, so after relabeling,
+$W'=W$ and $\ell'=\ell$. Comparing $z^2$, $z$ and constant coefficients
+in $Q'=CQ$ gives $C\one=\one$, $C\ell=\ell$ and $g'=Cg$.
+\end{proof}
+
+\section{Exhaustion of the fiber and the reflection}\label{sec:finish}
+
+\begin{proof}
+We now prove Theorem~\ref{thm:fiber}.
+For $n\ge16$, Lemma~\ref{lem:block} supplies
+$\mathcal P(n,k+1)$, so Proposition~\ref{prop:top} applies.
+For $7\le n\le15$ use Proposition~\ref{prop:small}.
+The converse in both cases follows from~\eqref{eq:obs} and~\eqref{eq:group}.
+
+Impose also the open conditions of distinct means, independent $g_i$,
+and a nondegenerate column space $E=\operatorname{im}L$ of dimension
+$\min(k,n+1)$ under $\langle a,b\rangle_W=a^\tr Wb$. Independence is
+possible because $k\le N_2$. The last condition is witnessed by positive
+real weights and a matrix of means in general affine position. The
+isometries fixing $E$ pointwise are exactly the extensions by the identity
+of the isometries of $E^\perp$, hence form $O_d(\CC)$ in a suitable basis.
+The means fix the labeling. Independence of the $g_i$ makes $C\mapsto Cg$
+injective, with a linear inverse on its image by coefficient extraction.
+These properties persist along the orbit. A shorter list could be split
+to length $k$ by dividing weights into nonzero parts and repeating a
+component. This contradicts distinctness of the recovered means.
+
+Finally the image of the nonempty open of good lists is dense and
+constructible by Chevalley's theorem. It contains a nonempty open of the
+image closure. For each observation there, choose just one good list.
+Every competing list was tested against it without any genericity
+restriction. Apply this argument to the four-moment map and, in the
+top-quartic range, also to the map retaining only orders two through four.
+\end{proof}
+
+
+\subsection{The second list and one further observation}
+
+At $k=n+2$, take a nonzero $f$ in the line $E^\perp$. Its norm
+$\langle f,f\rangle_W$ is nonzero. The second point is the reflection
+of \citet{ganz},
+\begin{equation}\label{eq:reflection}
+   g'=g-2 f\,\frac{\langle f,g\rangle_W}{\langle f,f\rangle_W}.
+\end{equation}
+Theorem~\ref{thm:fiber} rules out all other points. Combined with
+\citet[Proposition 4.2]{ganz}, this proves that adding the fifth moment
+along any one fixed nonzero real direction yields a unique general complex
+presentation for $n\ge7$, $k=n+2$. Indeed the difference of the two
+directional fifth moments is generically nonzero by that proposition.
+The nonvanishing condition can be imposed on the same good source open
+before passing to observations.
+
+For a concrete illustration take $n=7$, indices $0,\ldots,8$, equal
+weights $1/9$, means $0,e_1,\ldots,e_7,\one$ and covariances
+$(100+i)\mathrm{Id}$. Then $f=(6,-1,-1,-1,-1,-1,-1,-1,1)^\tr$ is normal,
+$f^\tr f=44$, and $f^\tr g=x^\tr(J-21\mathrm{Id})x$ with $J$ the
+all-ones matrix. The reflected covariances are
+\[
+ \Sigma'_i=(100+i)\mathrm{Id}+\frac{f_i}{22}(21\mathrm{Id}-J).
+\]
+They are positive definite, since $21\mathrm{Id}-J$ has eigenvalues
+14 and 21. Direct Gaussian recursion in \texttt{checks/example.py}
+confirms equality of all 329 nonconstant moments through order four and
+a change of $2900/121$ in the fifth moment along $e_1$. This special
+example illustrates the ambiguity. The exact generic count comes from
+the preceding argument.
+
+\section{Verification and limits}\label{sec:verify}
+
+\paragraph{Finite calculations.}
+All ranks in Sections~\ref{sec:rank} and~\ref{sec:small} are reproducible
+from the accompanying scripts. We describe the conventions to make the
+certificates independent of any saved matrices. Coordinates are monomial
+coefficients. A monomial is represented by a sorted tuple of variable
+indices. Multiplication concatenates and sorts these tuples, adding
+coefficients of equal monomials.
+
+The script \texttt{checks/supports.py} constructs all seventy diagonal
+blocks of Table~\ref{tab:block}. A test uses the indicated number of
+blocks, with the block of size $s$ last. For each test restart Python's
+\texttt{Random} with seed 1337, except for degree three at $(s,|H|)=(11,1)$
+and degree four at $(4,3),(5,3)$, where the seed is 1338. For the prime $P$
+in the caption, use \texttt{randrange}$(P)$ at each draw. Visit unordered
+pairs of blocks with repetition in lexicographic order. A repeated block
+means its internal generators. For each generator draw the upper triangular
+monomial coefficients or the rectangular cross coefficients in row order,
+then the coefficients of the linear form in variable order. Multiply out
+\eqref{eq:joint} and keep exactly the rows and columns assigned to all
+blocks in the test. A separate count by multidegrees checks the numbers
+of product columns. For the cube columns count all multipliers whose
+union with $E_i$ is the full set. These counts include zero coefficients
+at the sample.
+
+In characteristic two elimination uses exclusive-or. In characteristic
+five each coordinate uses a base-16 digit. For reduced digits $a,b$ let
+$c=a+b$. The high bit of $c+3$ detects $c\ge5$ since $0\le c\le8$.
+Subtracting five where this bit is set gives the modular sum with no
+inter-digit carry or borrow. Repeated addition supplies the multiples of
+each pivot. All pivot operations are exact.
+
+For \texttt{checks/contact.py} start at $91173+100n+k$ and multiply by
+48271 modulo 2147483647 before each draw. Reduce the state modulo the
+table prime. For each component take the mean coordinates in order,
+then the upper triangle of the symmetric covariance in row order, with
+weight one. An off-diagonal entry contributes twice its value to the
+quadratic form. Monomials use lexicographic order with $z$ first.
+Use left-to-right Gauss--Jordan elimination taking the first unused row
+with nonzero pivot. Select the first $\min(4,N-R)$ normalized normals
+in free-column order. For prime $P$ the signed integer buffers satisfy
+$N(P-1)^2+P<2^{31}$ throughout the table. This bounds both dot products
+and accumulated subtractions because each pivot row and pivot column is
+reduced before an update. The script also checks the normal equations,
+the inclusion of all $Q_i$ in the stack kernel, and directional derivatives
+against the raw Gaussian formula at three evaluation points. The latter
+tests are diagnostics. The rank computations use full coefficient vectors.
+
+\paragraph{Scope of the formal checks.}
+The companion Lean sources provide conditional theorems with explicit
+inputs. They check the symmetric covariance conversion, the two-curve
+argument for polynomial equations, weighted isometry, the augmented
+ideal test, the lower-order constraints, homogenization, the contact
+chart and its specialization rule, the two completions, the deduction of a kernel
+from a minor and known relations, triangular assembly of the local tests,
+and the two distinct classes in the line
+case. The main declarations in \texttt{lean/Main.lean} work with one
+good representative over each observation in a principal open.
+The existence of the required opens, the concrete rank calculations and
+their indexing, the support assignments, the geometric dimension inputs,
+the Waring theorem and the application of
+constructibility are justified in the text or by citation. The formal
+checks do not constitute an unconditional formalization of the theorem.
+
+\paragraph{Statistical limits.}
+The result describes a general complex fiber for a fixed component count.
+A real application must still test positivity. The proof gives no stability
+bound, sample complexity or efficient numerical procedure for finding
+defining equations of an image. A learner restricted to four population
+moments cannot resolve the two positive presentations in the example.
+Further measurements or structural assumptions may remove this ambiguity.
+
+\paragraph{Provenance.}
+This independent preprint has not been peer reviewed. AI systems led the
+derivations, literature review, writing, programming and formal checks.
+The Hexagon manuscripts cited here also disclose substantial AI involvement.
+The reflection, dimension calculations and block construction are attributed
+above. The finite tests use separately implemented code. No claim of priority
+is made.
+
+
+\begin{thebibliography}{11}
+
+\bibitem[Agostini et~al.(2020)Agostini, Am\'endola, and Ranestad]{homosc}
+Daniele Agostini, Carlos Am\'endola, and Kristian Ranestad.
+\href{https://arxiv.org/abs/1905.05141v2}{Moment identifiability of homoscedastic Gaussian mixtures}.
+arXiv:1905.05141v2, 2020.
+
+\bibitem[Am\'endola et~al.(2017)Am\'endola, Ranestad, and Sturmfels]{ars}
+Carlos Am\'endola, Kristian Ranestad, and Bernd Sturmfels.
+\href{https://arxiv.org/abs/1612.01129v2}{Algebraic identifiability of Gaussian mixtures}.
+arXiv:1612.01129v2, 2017.
+
+\bibitem[Blomenhofer(2023)]{blom}
+Alexander Taveira Blomenhofer.
+\href{https://arxiv.org/abs/2307.03850v1}{Gaussian mixture identifiability from degree 6 moments}.
+arXiv:2307.03850v1, 2023.
+
+\bibitem[Chiantini et~al.(2016)Chiantini, Ottaviani, and Vannieuwenhoven]{cov}
+Luca Chiantini, Giorgio Ottaviani, and Nick Vannieuwenhoven.
+\href{https://arxiv.org/abs/1504.00547v3}{On generic identifiability of symmetric tensors of subgeneric rank}.
+arXiv:1504.00547v3, 2016.
+
+\bibitem[Ganz(2026{\natexlab{a}})]{ganz}
+David Ganz.
+\href{https://hexagonmath.org/2612.05048v1}{Covariance reflections and recovery of Gaussian mixtures from four moments}.
+Hexagon 2612.05048v1, 2026{\natexlab{a}}.
+
+\bibitem[Ganz(2026{\natexlab{b}})]{ganzsos}
+David Ganz.
+\href{https://hexagonmath.org/2612.06320v1}{Fr\"oberg's conjecture in large degree.
+Beyond the first Koszul relations and orthogonal identifiability of sums of squares}.
+Hexagon 2612.06320v1, 2026{\natexlab{b}}.
+
+\bibitem[Graham(2026)]{graham}
+Peter Graham.
+\href{https://hexagonmath.org/2612.00437v1}{Gaussian mixture moment varieties through order four}.
+Hexagon 2612.00437v1, 2026.
+\href{https://github.com/6/clank-lab/tree/70ef4b8d083ae16a13307df3b4841f1d2d181e8a/results/quartic-gaussian-defect}{Companion code}.
+
+\bibitem[Massarenti and Mella(2024)]{mm}
+Alex Massarenti and Massimiliano Mella.
+\href{https://arxiv.org/abs/2210.13524v3}{Bronowski's conjecture and the identifiability of projective varieties}.
+arXiv:2210.13524v3, 2024.
+
+\bibitem[Ottaviani and Teixeira Turatti(2024)]{ott}
+Giorgio Ottaviani and Ettore Teixeira Turatti.
+\href{https://arxiv.org/abs/2402.05189v2}{Generalized identifiability of sums of squares}.
+arXiv:2402.05189v2, 2024.
+
+\bibitem[Torrance and Vannieuwenhoven(2021)]{tv}
+Douglas A. Torrance and Nick Vannieuwenhoven.
+\href{https://arxiv.org/abs/2112.06980v1}{Almost all subgeneric third-order Chow decompositions are identifiable}.
+arXiv:2112.06980v1, 2021.
+
+\end{thebibliography}
+\end{document}
+
+
+
+

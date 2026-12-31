@@ -1,0 +1,7 @@
+__pycache__/
+*.olean
+*.ilean
+*.log
+lean/.lake/
+lean/lake-manifest.json
+manuscript/jmlr2e.sty
